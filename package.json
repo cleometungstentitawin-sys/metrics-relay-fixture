@@ -1,0 +1,23 @@
+{
+  "name": "metrics-relay-fixture",
+  "version": "1.4.0",
+  "description": "MIT OSS fixture: small Node metrics relay with overlapping production deploy workflows",
+  "main": "src/server.js",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "lint": "eslint .",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "express": "^4.21.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.15.0",
+    "eslint": "^9.15.0",
+    "supertest": "^7.0.0"
+  }
+}
