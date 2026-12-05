@@ -1,4 +1,6 @@
 node_modules/
+RECORDING_GUIDE.md
+reference/
 relay-bundle*.tgz
 deploy-log/
 .DS_Store
