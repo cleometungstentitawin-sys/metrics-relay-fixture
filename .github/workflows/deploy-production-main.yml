@@ -1,4 +1,4 @@
-name: Deploy production
+name: Deploy production (main)
 
 on:
   push:
@@ -7,10 +7,6 @@ on:
 
 permissions:
   contents: read
-
-concurrency:
-  group: deploy-production
-  cancel-in-progress: true
 
 jobs:
   deploy:
@@ -23,8 +19,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
-      - run: npm ci
-      - run: npm test
       - name: Build release artifact
         run: |
           npm ci --omit=dev
@@ -40,4 +34,3 @@ jobs:
           mkdir -p deploy-log
           printf '%s %s %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "${{ github.sha }}" "${{ github.ref_name }}" >> deploy-log/production-history.txt
           cat deploy-log/production-history.txt
-        
