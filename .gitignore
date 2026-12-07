@@ -4,3 +4,7 @@ reference/
 relay-bundle*.tgz
 deploy-log/
 .DS_StoreDeliverables.zip
+
+# Studio zip (built after recording)
+Deliverables.zip
+deliverables/final output*
