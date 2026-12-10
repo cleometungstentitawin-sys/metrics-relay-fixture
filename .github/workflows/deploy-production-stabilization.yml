@@ -1,4 +1,4 @@
-name: Deploy production (stabilization)
+name: Deploy staging (stabilization)
 
 on:
   push:
@@ -12,8 +12,8 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     environment:
-      name: production
-      url: https://metrics-relay-fixture.example/deploy/stabilization
+      name: staging
+      url: https://metrics-relay-fixture.example/deploy/staging
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -23,9 +23,9 @@ jobs:
         run: |
           npm ci --omit=dev
           tar -czf relay-bundle-stab.tgz src package.json package-lock.json
-      - name: Publish to production (synthetic)
+      - name: Publish to staging (synthetic)
         run: |
-          echo "DEPLOY_TARGET=production"
+          echo "DEPLOY_TARGET=staging"
           echo "DEPLOY_BRANCH=${{ github.ref_name }}"
           echo "DEPLOY_SHA=${{ github.sha }}"
           node -e "console.log('artifact version', require('./package.json').version)"
@@ -33,4 +33,4 @@ jobs:
         run: |
           mkdir -p deploy-log
           printf '%s %s %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "${{ github.sha }}" "${{ github.ref_name }}" >> deploy-log/production-history.txt
-          cat deploy-log/production-history.txt
+          cat deploy-log/staging-history.txt
