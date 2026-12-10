@@ -1,6 +1,9 @@
 node_modules/
 RECORDING_GUIDE.md
+recording-guide/
+.vscode/
 reference/
+scripts/copy-deliverable-finals.sh
 relay-bundle*.tgz
 deploy-log/
 .DS_StoreDeliverables.zip
