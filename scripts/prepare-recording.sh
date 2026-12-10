@@ -3,8 +3,6 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
-D="$ROOT/deliverables"
-DESKTOP_D="${HOME}/Desktop/deliverables-160t1354"
 BRANCH="${1:-fix/single-production-path}"
 if [[ -z "$BRANCH" || "$BRANCH" == *"#"* || "$BRANCH" == "@"* ]]; then
   echo "Usage: $0 [branch-name]   (default: fix/single-production-path)"
@@ -12,16 +10,8 @@ if [[ -z "$BRANCH" || "$BRANCH" == *"#"* || "$BRANCH" == "@"* ]]; then
   exit 1
 fi
 
-mkdir -p "$D"
-for f in "input 1.yml" "input 2.yml" "input 3.md" "input 4.md"; do
-  if [[ ! -f "$D/$f" && -f "$DESKTOP_D/$f" ]]; then
-    cp "$DESKTOP_D/$f" "$D/$f"
-  fi
-  if [[ ! -f "$D/$f" ]]; then
-    git show a951a41:"deliverables/$f" > "$D/$f" 2>/dev/null || true
-  fi
-  [[ -f "$D/$f" ]] || { echo "Missing $D/$f (copy inputs to Desktop/deliverables-160t1354)"; exit 1; }
-done
+"$ROOT/scripts/sync-deliverable-inputs.sh"
+D="$ROOT/deliverables"
 
 git checkout -B "$BRANCH"
 

@@ -6,9 +6,11 @@ reference/
 scripts/copy-deliverable-finals.sh
 relay-bundle*.tgz
 deploy-log/
-.DS_StoreDeliverables.zip
+.DS_Store
 
-# Studio zip (built after recording)
+# Studio upload zip — never in repo root
 Deliverables.zip
-# Keep inputs/finals on Desktop for zip only — never block git merge (160t1354)
-deliverables/
+deliverables/*.zip
+
+# Finals generated after recording (inputs stay in deliverables/)
+deliverables/final output*
