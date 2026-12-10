@@ -1,6 +1,6 @@
 {
   "name": "metrics-relay-fixture",
-  "version": "1.4.2-hotfix.1",
+  "version": "1.4.0",
   "description": "MIT OSS fixture: small Node metrics relay with overlapping production deploy workflows",
   "main": "src/server.js",
   "license": "MIT",
