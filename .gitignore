@@ -10,4 +10,5 @@ deploy-log/
 
 # Studio zip (built after recording)
 Deliverables.zip
-deliverables/final output*
+# Keep inputs/finals on Desktop for zip only — never block git merge (160t1354)
+deliverables/
