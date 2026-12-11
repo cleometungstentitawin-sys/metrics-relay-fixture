@@ -1,0 +1,36 @@
+name: Deploy production (main)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: https://metrics-relay-fixture.example/deploy/main
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Build release artifact
+        run: |
+          npm ci --omit=dev
+          tar -czf relay-bundle.tgz src package.json package-lock.json
+      - name: Publish to production (synthetic)
+        run: |
+          echo "DEPLOY_TARGET=production"
+          echo "DEPLOY_BRANCH=${{ github.ref_name }}"
+          echo "DEPLOY_SHA=${{ github.sha }}"
+          node -e "console.log('artifact version', require('./package.json').version)"
+      - name: Record deployment
+        run: |
+          mkdir -p deploy-log
+          printf '%s %s %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "${{ github.sha }}" "${{ github.ref_name }}" >> deploy-log/production-history.txt
+          cat deploy-log/production-history.txt
