@@ -1,6 +1,16 @@
 node_modules/
 RECORDING_GUIDE.md
+recording-guide/
+.vscode/
 reference/
+scripts/copy-deliverable-finals.sh
 relay-bundle*.tgz
 deploy-log/
 .DS_Store
+
+# Studio upload zip — never in repo root
+Deliverables.zip
+deliverables/*.zip
+
+# Finals generated after recording (inputs stay in deliverables/)
+deliverables/final output*
