@@ -1,12 +1,22 @@
-# Release notes — 1.4.2-hotfix.1
+# Release notes — cycle 2025.11 (DRAFT — wrong vs production)
 
-Synthetic fixture only (not production customer data).
+**Maintainers:** synthetic fixture only. This draft assumed `main` at `1.4.0` is what users hit in production.
 
-## What changed
-- Production deploys only from main via deploy-production.yml (concurrency + npm test before publish).
-- release/stabilization deploys to staging, not production (DEPLOY_TARGET=staging).
-- Version 1.4.2-hotfix.1; default upstream timeout 8000 ms.
+## Shipped (claimed)
 
-## GitHub
-- Production environment: deploy from main only.
-- main branch: pull request required; status check test must pass.
+- Metrics relay `1.4.0` on production
+- Default upstream timeout 5s
+- Log level `info` in production config
+
+## Known issues (claimed)
+
+- Stabilization branch “retired last month” — **incorrect**: `release/stabilization` still auto-deploys on push.
+
+## What production actually served (as of last check)
+
+| Source | Version / behavior |
+|--------|---------------------|
+| Last main deploy | `1.4.0`, timeout 5s |
+| Last stabilization deploy | `1.4.2-hotfix.1`, timeout 8s, log `debug` |
+
+Release notes and on-call runbooks disagree until we pick **one** enforced production path.
