@@ -1,8 +1,8 @@
-name: Deploy production (stabilization)
+name: Deploy production (main)
 
 on:
   push:
-    branches: [release/stabilization]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: production
-      url: https://metrics-relay-fixture.example/deploy/stabilization
+      url: https://metrics-relay-fixture.example/deploy/main
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -22,7 +22,7 @@ jobs:
       - name: Build release artifact
         run: |
           npm ci --omit=dev
-          tar -czf relay-bundle-stab.tgz src package.json package-lock.json
+          tar -czf relay-bundle.tgz src package.json package-lock.json
       - name: Publish to production (synthetic)
         run: |
           echo "DEPLOY_TARGET=production"
